@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agentic Cart Recovery — Demo Storefront</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <span class="topbar__mark">◆</span>
+    <div>
+      <div class="topbar__title">CartAgent</div>
+      <div class="topbar__subtitle">Agentic Cart Recovery &amp; Upsell Assistant</div>
+    </div>
+  </div>
+  <div class="topbar__meta">
+    <span class="pill" id="sessionPill">no session</span>
+    <button class="btn btn--ghost" id="resetBtn">Reset demo</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- LEFT: simulated storefront -->
+  <section class="storefront">
+    <div class="storefront__head">
+      <h1>Storefront <span class="dim">(shopper view)</span></h1>
+      <p class="dim">Click through the flow like a real shopper. Every click is an event the agent watches.</p>
+    </div>
+
+    <div class="products" id="products"></div>
+
+    <div class="cart-panel">
+      <div class="cart-panel__head">
+        <h2>Cart</h2>
+        <span class="dim" id="cartCount">0 items</span>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-total" id="cartTotal">Total: ₹0</div>
+
+      <div class="action-row">
+        <button class="btn" id="idleBtn">Simulate 10s idle</button>
+        <button class="btn" id="checkoutBtn">Go to checkout</button>
+        <button class="btn btn--primary" id="purchaseBtn">Complete purchase</button>
+      </div>
+    </div>
+
+    <div class="hint">
+      Tip: view a price twice in a row → discount. Add to cart, then go idle → nudge.
+      Reach checkout without buying → recovery offer. Browse another product with something already in cart → bundle suggestion.
+    </div>
+  </section>
+
+  <!-- RIGHT: agent activity / reasoning trail -->
+  <aside class="agent-panel">
+    <div class="agent-panel__head">
+      <h2>Agent activity</h2>
+      <span class="live-dot"></span>
+    </div>
+    <p class="dim agent-panel__desc">Every decision the agent makes, with the rule that triggered it. Nothing here is scripted UI copy — it's generated live from the event stream.</p>
+    <div id="agentLog" class="agent-log">
+      <div class="agent-log__empty">Waiting for shopper activity…</div>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="footer">
+  Built for Razorpay AI Builder Internship 2026 — Track 1: AI Growth &amp; Agentic Commerce
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

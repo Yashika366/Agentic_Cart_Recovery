@@ -1,0 +1,261 @@
+:root {
+  --bg: #0b0e14;
+  --panel: #12161f;
+  --panel-2: #171c27;
+  --border: #232937;
+  --text: #e7ebf3;
+  --dim: #8890a2;
+  --accent: #3ddc97;      /* recovery / success actions */
+  --accent-2: #ffb454;    /* discount / attention actions */
+  --accent-3: #7c8cff;    /* bundle / cross-sell */
+  --accent-4: #ff6b6b;    /* checkout abandonment (urgent) */
+  --radius: 10px;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.topbar__brand { display: flex; align-items: center; gap: 12px; }
+.topbar__mark { color: var(--accent); font-size: 22px; }
+.topbar__title {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.topbar__subtitle { color: var(--dim); font-size: 12.5px; margin-top: 1px; }
+
+.topbar__meta { display: flex; align-items: center; gap: 12px; }
+
+.pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--dim);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.btn {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s ease, transform .1s ease;
+}
+.btn:hover { border-color: #3a4152; }
+.btn:active { transform: translateY(1px); }
+.btn--ghost { background: transparent; color: var(--dim); }
+.btn--primary {
+  background: var(--accent);
+  color: #06231a;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.btn--primary:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0;
+  min-height: calc(100vh - 110px);
+}
+
+.storefront {
+  padding: 28px 32px;
+  border-right: 1px solid var(--border);
+}
+
+.storefront__head h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+.dim { color: var(--dim); }
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 20px 0 28px;
+}
+
+.product-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.product-card__name { font-weight: 600; font-size: 14.5px; margin-bottom: 4px; }
+.product-card__price {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--accent-2);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.product-card__row { display: flex; gap: 8px; }
+.product-card__row .btn { flex: 1; font-size: 12.5px; padding: 7px 8px; }
+
+.cart-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.cart-panel__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.cart-panel__head h2 { font-family: "Space Grotesk", sans-serif; font-size: 16px; margin: 0; }
+
+.cart-items { min-height: 20px; margin-bottom: 8px; }
+.cart-item {
+  display: flex; justify-content: space-between;
+  font-size: 13.5px; padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.cart-item:last-child { border-bottom: none; }
+.cart-empty { color: var(--dim); font-size: 13px; padding: 8px 0; }
+
+.cart-total {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  font-size: 15px;
+  margin: 10px 0 16px;
+  color: var(--text);
+}
+
+.action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hint {
+  margin-top: 20px;
+  font-size: 12.5px;
+  color: var(--dim);
+  background: var(--panel);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+
+/* Agent panel */
+.agent-panel {
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  background: #0d1018;
+}
+.agent-panel__head { display: flex; align-items: center; gap: 10px; }
+.agent-panel__head h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  margin: 0;
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(61,220,151,.6);
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(61,220,151,.5); }
+  70% { box-shadow: 0 0 0 8px rgba(61,220,151,0); }
+  100% { box-shadow: 0 0 0 0 rgba(61,220,151,0); }
+}
+.agent-panel__desc { font-size: 12.5px; margin: 8px 0 18px; line-height: 1.5; }
+
+.agent-log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.agent-log__empty {
+  color: var(--dim);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  padding: 20px 0;
+}
+
+.decision-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  animation: slideIn .25s ease;
+}
+.decision-card[data-action="discount_offer"] { border-left-color: var(--accent-2); }
+.decision-card[data-action="checkout_recovery"] { border-left-color: var(--accent-4); }
+.decision-card[data-action="bundle_suggestion"] { border-left-color: var(--accent-3); }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.decision-card__top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 6px;
+}
+.decision-card__label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--dim);
+}
+.decision-card__time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: var(--dim);
+}
+.decision-card__message {
+  font-size: 13.5px;
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+.decision-card__reasoning {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: #9fe6c5;
+  background: #0a1410;
+  border-radius: 6px;
+  padding: 8px 10px;
+  line-height: 1.5;
+}
+
+.footer {
+  text-align: center;
+  color: var(--dim);
+  font-size: 12px;
+  padding: 14px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .storefront { border-right: none; border-bottom: 1px solid var(--border); }
+  .products { grid-template-columns: 1fr; }
+}
